@@ -48,5 +48,10 @@ RSpec.describe "tags/index", type: :view do
       assert_select "nav[aria-label='Pages'] a", count: 5 # Previous, 1, 2, 3, Next
       assert_select "nav[aria-label='Pages'] a[aria-current='page']", text: "2", count: 1
     end
+
+    it "renders the total count of tags across all pages" do
+      render
+      assert_select "p", "25 tags found"
+    end
   end
 end
